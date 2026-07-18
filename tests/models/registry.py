@@ -711,6 +711,10 @@ _TOKEN_CLASSIFICATION_EXAMPLE_MODELS = {
         "openai/privacy-filter",
         min_transformers_version="5.6.0.dev0",
     ),
+    "Qwen3ForGuardModel": _HfExamplesInfo(
+        "Qwen/Qwen3Guard-Stream-0.6B",
+        trust_remote_code=True,
+    ),
 }
 
 _SEQUENCE_CLASSIFICATION_EXAMPLE_MODELS = {

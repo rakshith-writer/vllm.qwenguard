@@ -297,6 +297,7 @@ _TOKEN_CLASSIFICATION_MODELS = {
         "qwen3_asr_forced_aligner",
         "Qwen3ASRForcedAlignerForTokenClassification",
     ),
+    "Qwen3ForGuardModel": ("qwen3_guard", "Qwen3ForGuardModel"),
 }
 
 _SEQUENCE_CLASSIFICATION_MODELS = {
