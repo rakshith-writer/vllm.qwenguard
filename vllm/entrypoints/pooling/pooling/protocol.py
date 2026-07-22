@@ -31,12 +31,19 @@ class PoolingCompletionRequest(
     FixedMaxLenTokenizeParamsMixin,
 ):
     task: PoolingTask | None = None
+    skip_reading_prefix_cache: bool | None = None
+    """Token-wise pooling tasks default to skipping prefix-cache READS so the response
+    carries one row per prompt token. A streaming moderation client that only needs rows
+    for the non-cached suffix may set this to false to reuse cached prefix blocks; the
+    returned rows then cover only the computed (non-cached) tail, and their positions are
+    `usage.prompt_tokens - len(rows) + i`."""
 
     def to_pooling_params(self):
         return PoolingParams(
             task=self.task,
             use_activation=self.use_activation,
             dimensions=self.dimensions,
+            skip_reading_prefix_cache=self.skip_reading_prefix_cache,
         )
 
 
@@ -48,12 +55,15 @@ class PoolingChatRequest(
     FixedMaxLenTokenizeParamsMixin,
 ):
     task: PoolingTask | None = None
+    skip_reading_prefix_cache: bool | None = None
+    """See PoolingCompletionRequest.skip_reading_prefix_cache."""
 
     def to_pooling_params(self):
         return PoolingParams(
             task=self.task,
             use_activation=self.use_activation,
             dimensions=self.dimensions,
+            skip_reading_prefix_cache=self.skip_reading_prefix_cache,
         )
 
 
