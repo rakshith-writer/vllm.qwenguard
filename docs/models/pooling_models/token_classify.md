@@ -63,10 +63,18 @@ If your model is not in the above list, we will try to automatically convert the
 | Architecture                                  | Models              | Inputs            | Example HF Models                          | [LoRA](../../features/lora.md) | [PP](../../serving/parallelism_scaling.md) |
 | --------------------------------------------- | ------------------- | ----------------- | ------------------------------------------ | ------------------------------ | ------------------------------------------ |
 | `Qwen3ASRForcedAlignerForTokenClassification` | Qwen3-ForcedAligner | T + A<sup>+</sup> | `Qwen/Qwen3-ForcedAligner-0.6B` (see note) |                                | ✅︎                                         |
+| `Qwen3ForGuardModel`                          | Qwen3Guard-Stream   | T                 | `Qwen/Qwen3Guard-Stream-0.6B`              |                                | ✅︎                                         |
 
 !!! note
     Forced alignment usage requires `--hf-overrides '{"architectures": ["Qwen3ASRForcedAlignerForTokenClassification"]}'`.
     Please refer to [examples/pooling/token_classify/forced_alignment_offline.py](../../../examples/pooling/token_classify/forced_alignment_offline.py).
+
+!!! note
+    `Qwen3ForGuardModel` (Qwen3Guard-Stream) is a safety moderator. Each token yields a concatenated
+    logit vector `[risk_level(3) | category(8) | query_risk_level(3) | query_category(9)]`; score
+    assistant tokens with the response heads and user tokens with the query heads. Because the
+    backbone is causal, a single `token_classify` pass reproduces the reference model's incremental
+    per-token stream. See [examples/pooling/token_classify/qwen3_guard_offline.py](../../../examples/pooling/token_classify/qwen3_guard_offline.py).
 
 ### Reward Models
 
